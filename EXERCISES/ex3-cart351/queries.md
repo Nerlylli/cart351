@@ -24,6 +24,7 @@ we used .sort() to sort each entry by associated event name. Within the parenthe
 *"Select all entries in the collection that occur on a Monday or a Tuesday and sort them by the event_affect_strength"*;
 
 We wrote: 
+
     results = mongo.db.dataStuff.find({'$or':[{'day':'Monday'}, {'day':'Tuesday'}]}).sort("event_affect_strength",1)
     return({"results": results})
 
