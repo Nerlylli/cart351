@@ -1,0 +1,2 @@
+The last efforts needed to finish this semester just as strong as I started are at a low level of energy right now. However, this semester, I learned quite a lot of things that I was looking forward to learning.
+Even though I am not at the level of understanding I wish I was at, I did enjoy learning python. It seemed so easy at first, and then overtime, it got overwhelming, but at least now I know the base of it, and whenever I try to self-learn using tutorials and w3schools, I'll have a certain idea of what I'm doing instead of being completely lost. 
