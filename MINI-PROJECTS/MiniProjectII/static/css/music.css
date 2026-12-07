@@ -1,0 +1,45 @@
+/* INPUTS */
+.upload-song {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 20px;
+}
+
+.upload-song label {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+#addSong {
+    padding: 8px;
+    cursor: pointer;
+    border-style: outset;
+}
+
+/* VINYLS COLLECTION */
+#vinylCollection {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    /* justify-items: center; */
+    margin: 20px;
+}
+
+.vinyl-item img {
+    width: 100px;
+    height: 100px;
+    cursor: pointer;
+    border-radius: 100%;
+}
+
+/* STYLING */
+.app-screen h2,
+h3 {
+    font-family: "Henny Penny", system-ui;
+    text-align: center;
+}
+
+p {
+    text-align: center;
+}

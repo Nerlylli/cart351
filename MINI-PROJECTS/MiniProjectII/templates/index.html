@@ -5,25 +5,114 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mini Project 2</title>
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bitcount+Ink:wght@100..900&family=Henny+Penny&display=swap"
+        rel="stylesheet">
+    <!-- FILES LINKS -->
     <link rel="stylesheet" href="../static/css/base.css">
+    <link rel="stylesheet" href="../static/css/music.css">
+    <link rel="stylesheet" href="../static/css/camera.css">
+    <script src="../static/js/script_desktop.js" defer></script>
+
 </head>
 
 <body>
     <main class="layout">
-
         <!-- Computer -->
         <section class="computer">
             <img class="computer-img" src="../static/images/comp.png">
             <div class="comp">
-                <img src="" alt="">
+                <form id="getUserInfo">
+                    <h3 style="text-align: center; margin: 10px;
+                    color: white;   font-family: Henny Penny, system-ui"> SIGN UP
+                    </h3>
+                    <p>
+                        <label>Name:</label>
+                        <input type="text" size="24" maxlength="40" name="u_name" required>
+                    </p>
+
+                    <p>
+                        <label>Birthday:</label>
+                        <input type="date" name="b_date" required>
+                    </p>
+
+                    <p>
+                        <label>Password</label>
+                        <input type="text" size="24" maxlength="40" name="password" required>
+                    </p>
+                    <p>
+                        <label></label>
+                        <input id="submitInfo" type="submit" name="submit" value="➜" />
+                    </p>
+                </form>
+
+                <div id="userProfile" style="display: none;">
+                    <h2 id="desktopTitle"></h2>
+                    <img id="message" class="desktop message" src="../static/images/message.png">
+                    <img id="music" class="desktop music" src="../static/images/music.png">
+                    <img id="camera" class="desktop camera" src="../static/images/camera.png">
+                </div>
+
+                <!-- MESSAGE -->
+                <div id="messageScreen" class="app-screen" style="display: none;">
+                    <h2>Messages</h2>
+                    <p>Welcome to your messages!</p>
+                    <button class="backButton">Back</button>
+                </div>
+                <!-- MUSIC -->
+                <div id="musicScreen" class="app-screen" style="display: none;">
+                    <h2>Music</h2>
+                    <p>Welcome to your music app!</p>
+                    <p>Add as many songs as you want!</p>
+
+                    <!-- cover -->
+                    <div class="upload-song">
+                        <label>
+                            Add Cover
+                            <input type="file" id="cover" accept="image/*">
+                        </label>
+
+                        <!-- audio -->
+                        <label>
+                            Add Audio
+                            <input type="file" id="audio" accept="audio/*">
+                        </label>
+
+                        <button type="button" id="addSong">Add Song</button>
+                    </div>
+
+                    <h3>Vinyl Collection</h3>
+                    <div id="vinylCollection"></div>
+
+                    <button class="backButton">Back</button>
+                </div>
+
+                <!-- CAMERA -->
+                <div id="cameraScreen" class="app-screen" style="display: none;">
+                    <h2>Camera</h2>
+                    <p>Welcome to your camera-roll!</p>
+                    <p>Take as many pictures as you want!</p>
+
+                    <div id="mainCamera">
+                        <video id="cameraPreview" autoplay playsinline></video>
+                        <button type="button" id="takePhoto">
+                            Take Picture
+                        </button>
+                    </div>
+
+                    <canvas id="photoCanvas" style="display: none;"></canvas>
+
+                    <!-- PHOTO GALLERY -->
+                    <h3>My Pictures</h3>
+                    <div id="photoCollection"></div>
+
+                    <button class="backButton">Back</button>
+                </div>
+
             </div>
-
             <img class="hands" src="../static/images/hands.png">
-        </section>
-
-        <section class="shelves">
-            <img class="shelf" src="../static/images/shelf.png">
-            <img class="shelf" src="../static/images/shelf.png">
         </section>
 
     </main>
