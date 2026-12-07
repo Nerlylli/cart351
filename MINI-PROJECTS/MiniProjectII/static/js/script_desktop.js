@@ -1,198 +1,192 @@
-window.onload = function () {
+// BIRTHDAY DATE - INTO AGE
+function calculateAge(birthday) {
+    const today = new Date();
+    const birthDate = new Date(birthday + "T00:00:00");
+    let age = today.getFullYear() - birthDate.getFullYear();
+    const month = today.getMonth() - birthDate.getMonth();
+    if (
+        month < 0 ||
+        (month === 0 && today.getDate() < birthDate.getDate())
+    ) {
+        age--;
+    }
+    return age;
+}
 
-    let io_client = io(); //js library
-    let clientSocket = io_client.connect('http://localhost:5000');
+//FORM TURNS INTO USER DESKTOP
+function displayProfile(user) {
+    const form = document.querySelector("#getUserInfo");
+    const desktop = document.querySelector("#userProfile");
 
-    // BIRTHDAY DATE - INTO AGE
-    function calculateAge(birthday) {
-        const today = new Date();
-        const birthDate = new Date(birthday + "T00:00:00");
-        let age = today.getFullYear() - birthDate.getFullYear();
-        const month = today.getMonth() - birthDate.getMonth();
-        if (
-            month < 0 ||
-            (month === 0 && today.getDate() < birthDate.getDate())
-        ) {
-            age--;
-        }
-        return age;
+    // NAME
+    const name = user.u_name
+    desktop.querySelector("#desktopTitle").textContent = `${name}'s desktop`;
+
+    // SHOW DESKTOP
+    form.replaceWith(desktop);
+    desktop.style.display = "block"
+}
+
+function showScreen(screenId) {
+    const screens = document.querySelectorAll("#userProfile, .app-screen");
+    screens.forEach(screen => {
+        screen.style.display = "none";
+    });
+
+    const selectedScreen = document.getElementById(screenId);
+    if (selectedScreen) {
+        selectedScreen.style.display = "block";
     }
 
-    //FORM TURNS INTO USER DESKTOP
-    function displayProfile(user) {
-        const form = document.querySelector("#getUserInfo");
-        const desktop = document.querySelector("#userProfile");
+    document.querySelector(`#${screenId}`).style.display = "block";
 
-        // NAME
-        const name = user.u_name
-        desktop.querySelector("#desktopTitle").textContent = `${name}'s desktop`;
+}
 
-        // SHOW DESKTOP
-        form.replaceWith(desktop);
-        desktop.style.display = "block"
-    }
+// SUBMIT FORM
+document.addEventListener("DOMContentLoaded", () => {
 
-    function showScreen(screenId) {
-        const screens = document.querySelectorAll("#userProfile, .app-screen");
-        screens.forEach(screen => {
-            screen.style.display = "none";
-        });
+    // SCREENS
+    // messages
+    document.querySelector("#message").addEventListener("click", () => {
+        showScreen("messageScreen");
+    });
 
-        const selectedScreen = document.getElementById(screenId);
-        if (selectedScreen) {
-            selectedScreen.style.display = "block";
-        }
+    // music
+    document.querySelector("#music").addEventListener("click", () => {
+        showScreen("musicScreen");
+    });
 
-        document.querySelector(`#${screenId}`).style.display = "block";
+    const addSongButton = document.querySelector("#addSong");
+    addSongButton.addEventListener("click", () => {
+        const coverInput = document.querySelector("#cover");
+        const audioInput = document.querySelector("#audio");
+        const collection = document.querySelector("#vinylCollection");
 
-    }
+        const coverFile = coverInput.files[0];
+        const audioFile = audioInput.files[0];
 
-    // SUBMIT FORM
-    document.addEventListener("DOMContentLoaded", () => {
+        const coverURL = URL.createObjectURL(coverFile);
+        const audioURL = URL.createObjectURL(audioFile);
 
-        // SCREENS
-        // messages
-        document.querySelector("#message").addEventListener("click", () => {
-            showScreen("messageScreen");
-        });
+        const vinyl = document.createElement("div");
+        vinyl.classList.add("vinyl-item");
 
-        // music
-        document.querySelector("#music").addEventListener("click", () => {
-            showScreen("musicScreen");
-        });
+        //vinyl image
+        const record = document.createElement("div");
+        record.classList.add("vinyl-record");
 
-        const addSongButton = document.querySelector("#addSong");
-        addSongButton.addEventListener("click", () => {
-            const coverInput = document.querySelector("#cover");
-            const audioInput = document.querySelector("#audio");
-            const collection = document.querySelector("#vinylCollection");
+        const cover = document.createElement("img");
+        cover.src = coverURL;
+        cover.alt = "Album cover";
 
-            const coverFile = coverInput.files[0];
-            const audioFile = audioInput.files[0];
+        record.appendChild(cover);
 
-            const coverURL = URL.createObjectURL(coverFile);
-            const audioURL = URL.createObjectURL(audioFile);
+        // audio player
+        const audio = document.createElement("audio");
+        audio.src = audioURL;
+        audio.controls = true;
 
-            const vinyl = document.createElement("div");
-            vinyl.classList.add("vinyl-item");
-
-            //vinyl image
-            const record = document.createElement("div");
-            record.classList.add("vinyl-record");
-
-            const cover = document.createElement("img");
-            cover.src = coverURL;
-            cover.alt = "Album cover";
-
-            record.appendChild(cover);
-
-            // audio player
-            const audio = document.createElement("audio");
-            audio.src = audioURL;
-            audio.controls = true;
-
-            // click vinyl to play or pause the music
-            record.addEventListener("click", () => {
-                if (audio.paused) {
-                    audio.play();
-                } else {
-                    audio.pause();
-                }
-            });
-
-
-            vinyl.appendChild(record);
-            collection.appendChild(vinyl);
-
-            //  can add audio and image as many times
-            coverInput.value = "";
-            audioInput.value = "";
-
-        });
-
-        // camera
-        document.querySelector("#camera").addEventListener("click", () => {
-            showScreen("cameraScreen");
-            openCamera();
-        });
-
-        const video = document.querySelector("#cameraPreview");
-        const takePhotoButton = document.querySelector("#takePhoto");
-        const canvas = document.querySelector("#photoCanvas");
-        const collection = document.querySelector("#photoCollection");
-
-        let cameraStream = null;
-
-        async function openCamera() {
-            try {
-
-                cameraStream = await navigator.mediaDevices.getUserMedia({
-                    video: true,
-                    audio: false
-                });
-
-                video.srcObject = cameraStream;
-
-            } catch (error) {
-                alert("Please allow camera access so you can take AWESOME pictures!");
+        // click vinyl to play or pause the music
+        record.addEventListener("click", () => {
+            if (audio.paused) {
+                audio.play();
+            } else {
+                audio.pause();
             }
+        });
+
+
+        vinyl.appendChild(record);
+        collection.appendChild(vinyl);
+
+        //  can add audio and image as many times
+        coverInput.value = "";
+        audioInput.value = "";
+
+    });
+
+    // camera
+    document.querySelector("#camera").addEventListener("click", () => {
+        showScreen("cameraScreen");
+        openCamera();
+    });
+
+    const video = document.querySelector("#cameraPreview");
+    const takePhotoButton = document.querySelector("#takePhoto");
+    const canvas = document.querySelector("#photoCanvas");
+    const collection = document.querySelector("#photoCollection");
+
+    let cameraStream = null;
+
+    async function openCamera() {
+        try {
+
+            cameraStream = await navigator.mediaDevices.getUserMedia({
+                video: true,
+                audio: false
+            });
+
+            video.srcObject = cameraStream;
+
+        } catch (error) {
+            alert("Please allow camera access so you can take AWESOME pictures!");
         }
+    }
 
-        // TAKE PICTURE
-        takePhotoButton.addEventListener("click", () => {
-            const context = canvas.getContext("2d");
+    // TAKE PICTURE
+    takePhotoButton.addEventListener("click", () => {
+        const context = canvas.getContext("2d");
 
-            // so the picture can be uploaded properly
-            canvas.width = video.videoWidth;
-            canvas.height = video.videoHeight;
-            context.drawImage(video, 0, 0);
+        // so the picture can be uploaded properly
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+        context.drawImage(video, 0, 0);
 
-            // convert camera picture into image
-            canvas.toBlob((blob) => {
-                if (!blob) return;
-                const imageURL = URL.createObjectURL(blob);
-                const photo = document.createElement("img");
-                photo.src = imageURL;
-                photo.classList.add("camera-image");
-                collection.appendChild(photo);
+        // convert camera picture into image
+        canvas.toBlob((blob) => {
+            if (!blob) return;
+            const imageURL = URL.createObjectURL(blob);
+            const photo = document.createElement("img");
+            photo.src = imageURL;
+            photo.classList.add("camera-image");
+            collection.appendChild(photo);
 
-            }, "image/jpeg");
-        });
+        }, "image/jpeg");
+    });
 
-        // when i leave the camera screen, the camera will stop functioning
-        document.querySelectorAll(".backButton").forEach(button => {
-            button.addEventListener("click", () => {
-                if (cameraStream) {
-                    cameraStream.getTracks().forEach(track => track.stop());
-                    cameraStream = null;
-                    video.srcObject = null;
-                }
-            });
-
-        });
-
-        // BACKBUTTON
-        document.querySelectorAll(".backButton").forEach(button => {
-            button.addEventListener("click", () => {
-                showScreen("userProfile");
-            });
-        });
-
-        const form = document.querySelector("#getUserInfo");
-        form.addEventListener("submit", (event) => {
-            event.preventDefault();
-
-            const formData = new FormData(form);
-            const user = Object.fromEntries(formData.entries());
-
-            // AGE
-            const age = calculateAge(user.b_date);
-            if (age < 18) {
-                alert("Sorry! You must be at least 18 years old to sign up");
-                return;
+    // when i leave the camera screen, the camera will stop functioning
+    document.querySelectorAll(".backButton").forEach(button => {
+        button.addEventListener("click", () => {
+            if (cameraStream) {
+                cameraStream.getTracks().forEach(track => track.stop());
+                cameraStream = null;
+                video.srcObject = null;
             }
+        });
 
-            displayProfile(user);
+    });
+
+    // BACKBUTTON
+    document.querySelectorAll(".backButton").forEach(button => {
+        button.addEventListener("click", () => {
+            showScreen("userProfile");
         });
     });
-}
+
+    const form = document.querySelector("#getUserInfo");
+    form.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        const formData = new FormData(form);
+        const user = Object.fromEntries(formData.entries());
+
+        // AGE
+        const age = calculateAge(user.b_date);
+        if (age < 18) {
+            alert("Sorry! You must be at least 18 years old to sign up");
+            return;
+        }
+
+        displayProfile(user);
+    });
+});

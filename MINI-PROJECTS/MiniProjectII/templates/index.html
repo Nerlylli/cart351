@@ -11,11 +11,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Bitcount+Ink:wght@100..900&family=Henny+Penny&display=swap"
         rel="stylesheet">
     <!-- FILES LINKS -->
-    <!-- <link rel="stylesheet" href="../static/css/base.css"> -->
-    <!-- <link rel="stylesheet" href="../static/css/music.css">
-    <link rel="stylesheet" href="../static/css/camera.css"> -->
-    <!-- <script src="../static/js/script_desktop.js" defer></script> -->
-
     <!-- styling -->
     <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/music.css') }}">
@@ -53,7 +48,7 @@
                     </p>
                     <p>
                         <label></label>
-                        <input id="submitInfo" type="submit" name="submit" value="➜" />
+                        <input id="submit" type="submit" name="submit" value="➜" />
                     </p>
                 </form>
 
@@ -69,18 +64,7 @@
                     <h2>Messages</h2>
                     <p>Welcome to your messages!</p>
 
-                    <section id="chat">
-                        <div class="chat-text-container">
-                            <p><label>Input Text: </label><input type="text" id="message" size="40" />
-                                <input type="button" id="sub" value="submit">
-                            </p>
-                        </div>
 
-                        <div id="container">
-                            <ul id="chatList">
-                            </ul>
-                        </div>
-                    </section>
 
                     <button class="backButton">Back</button>
                 </div>
