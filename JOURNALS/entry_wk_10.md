@@ -1,0 +1,6 @@
+As I was working on my second project, I took the time to remember the feedback that I had gotten in class and also the feelings I had about my own project I. The one I presented, I wasn't really proud of, but because of my low understanding of data coding, I did my best by doing something very simple, probably too simple even. 
+
+Now, I am trying to add to the first project. I changed a lot, but there are some parts that take from it. I want it to be more fun. I added a music aspect, where users can add their own audio and an accompanying image which will be store in a vinyl-collection, where they'll be able to play the music.
+I also added a camera, where they're able to take live-photos, which will get stored in a picture collection. The onyl issue is that I want them to stay even after people have left the page, so that other users can add their own and everyone can share everything together, but right now I don't really have the knowledge on how to accomplish that. I also want to added a message screen which will take inspiration from the socket test we did in class. 
+
+I spent all my time working on the front-end aspect of the project, and I think that is my weakness when in comes to this python class. 
