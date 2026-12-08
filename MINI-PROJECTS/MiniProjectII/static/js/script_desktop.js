@@ -46,9 +46,6 @@ document.addEventListener("DOMContentLoaded", () => {
         document.querySelector(`#${screenId}`).style.display = "block";
     }
 
-
-
-
     // let uName = "";
     let io_client = io(); //js library
     let clientSocket = io_client.connect('http://localhost:5000');
@@ -156,7 +153,6 @@ document.addEventListener("DOMContentLoaded", () => {
         //  can add audio and image as many times
         coverInput.value = "";
         audioInput.value = "";
-
     });
 
     // Camera
@@ -174,7 +170,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     async function openCamera() {
         try {
-
             cameraStream = await navigator.mediaDevices.getUserMedia({
                 video: true,
                 audio: false
