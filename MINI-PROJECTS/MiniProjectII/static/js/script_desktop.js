@@ -1,57 +1,111 @@
-// BIRTHDAY DATE - INTO AGE
-function calculateAge(birthday) {
-    const today = new Date();
-    const birthDate = new Date(birthday + "T00:00:00");
-    let age = today.getFullYear() - birthDate.getFullYear();
-    const month = today.getMonth() - birthDate.getMonth();
-    if (
-        month < 0 ||
-        (month === 0 && today.getDate() < birthDate.getDate())
-    ) {
-        age--;
-    }
-    return age;
-}
-
-//FORM TURNS INTO USER DESKTOP
-function displayProfile(user) {
-    const form = document.querySelector("#getUserInfo");
-    const desktop = document.querySelector("#userProfile");
-
-    // NAME
-    const name = user.u_name
-    desktop.querySelector("#desktopTitle").textContent = `${name}'s desktop`;
-
-    // SHOW DESKTOP
-    form.replaceWith(desktop);
-    desktop.style.display = "block"
-}
-
-function showScreen(screenId) {
-    const screens = document.querySelectorAll("#userProfile, .app-screen");
-    screens.forEach(screen => {
-        screen.style.display = "none";
-    });
-
-    const selectedScreen = document.getElementById(screenId);
-    if (selectedScreen) {
-        selectedScreen.style.display = "block";
-    }
-
-    document.querySelector(`#${screenId}`).style.display = "block";
-
-}
-
 // SUBMIT FORM
 document.addEventListener("DOMContentLoaded", () => {
 
+    let name = "";
+
+    // BIRTHDAY DATE - INTO AGE
+    function calculateAge(birthday) {
+        const today = new Date();
+        const birthDate = new Date(birthday + "T00:00:00");
+        let age = today.getFullYear() - birthDate.getFullYear();
+        const month = today.getMonth() - birthDate.getMonth();
+        if (
+            month < 0 ||
+            (month === 0 && today.getDate() < birthDate.getDate())
+        ) {
+            age--;
+        }
+        return age;
+    }
+
+    //FORM TURNS INTO USER DESKTOP
+    function displayProfile(user) {
+        const form = document.querySelector("#getUserInfo");
+        const desktop = document.querySelector("#userProfile");
+
+        // NAME
+        name = user.u_name
+        desktop.querySelector("#desktopTitle").textContent = `${name}'s desktop`;
+
+        // SHOW DESKTOP
+        form.replaceWith(desktop);
+        desktop.style.display = "block"
+    }
+
+    function showScreen(screenId) {
+        const screens = document.querySelectorAll("#userProfile, .app-screen");
+        screens.forEach(screen => {
+            screen.style.display = "none";
+        });
+
+        const selectedScreen = document.getElementById(screenId);
+        if (selectedScreen) {
+            selectedScreen.style.display = "block";
+        }
+
+        document.querySelector(`#${screenId}`).style.display = "block";
+    }
+
+
+
+
+    // let uName = "";
+    let io_client = io(); //js library
+    let clientSocket = io_client.connect('http://localhost:5000');
+    console.log(clientSocket)
+
     // SCREENS
-    // messages
+    // Messages
     document.querySelector("#message").addEventListener("click", () => {
         showScreen("messageScreen");
     });
+    // display = "block", so it only shows up when we are inside the message screen
+    document.querySelector("#chat").style.display = "block";
 
-    // music
+    // query selector is whenever you want to make something interactive - can be an id, class, tag, etc. 
+    // document.querySelector("#uButton").addEventListener("click", function () {
+    //     // uName = document.querySelector("#uName").value;
+    //     // console.log(uName);
+    //     //inital handshake send to server
+    //     //emit: send out, on the client section
+    //     clientSocket.emit("join", name);  // Notify server of new user
+    // });
+
+    // receive notice from server :)
+    clientSocket.on("join-complete", function (data) {
+        console.log("server registered my join");
+        //hide the username input
+        // document.querySelector(".username-container").style.display = "none"
+        document.querySelector("#chat").style.display = "block";
+    });
+
+    document.querySelector("#sub").addEventListener("click", function (event) {
+        event.preventDefault();
+        let myMessage = document.querySelector("#inputMessage").value;
+        console.log(myMessage);
+
+        // back message to emit
+        let dataToSend = { data: myMessage };
+        // emit the message to serve
+        clientSocket.emit("textData", dataToSend);
+        // 
+        let li_item = document.createElement("li");
+        li_item.style = "list"
+        li_item.innerHTML = `${name}: ${myMessage}`;
+        document.querySelector("#chatList").appendChild(li_item);
+        // document.querySelector("#inputMessage").value = "";
+    });
+
+    // allows live communication 
+    clientSocket.on("dataFromServer", function (incomingData) {
+        console.log(incomingData.data);
+        let li_item = document.createElement("li");
+        li_item.style = "list";
+        li_item.innerHTML = `user: ${incomingData.user} ------ message: ${incomingData.data}`;
+        document.querySelector("#chatList").appendChild(li_item);
+    });
+
+    // Music
     document.querySelector("#music").addEventListener("click", () => {
         showScreen("musicScreen");
     });
@@ -105,7 +159,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     });
 
-    // camera
+    // Camera
     document.querySelector("#camera").addEventListener("click", () => {
         showScreen("cameraScreen");
         openCamera();

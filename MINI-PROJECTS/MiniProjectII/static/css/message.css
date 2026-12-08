@@ -1,0 +1,68 @@
+#chat {
+    width: 100%;
+    margin: 0 auto;
+    /* display: none; */
+}
+
+#container {
+    margin: 0 auto;
+    width: 99%;
+    margin-top: 20px;
+    font-size: 18px;
+    background: rgba(255, 255, 255, 0.5);
+    padding: 0;
+
+    border: 5px solid hotpink;
+    border-style: double;
+}
+
+#container ul {
+    /* width: 95%; */
+    margin-left: 2%;
+    height: 450px;
+    color: black;
+    /* padding: 0; */
+}
+
+.chat-text-container {
+    width: 70%;
+    padding: 2px;
+}
+
+.chat-text-container input {
+    width: 100%;
+    font-size: 22px;
+    margin-left: 65px;
+    padding: 5px;
+}
+
+#sub {
+    width: 50%;
+    margin-left: 135px;
+
+    border: rgb(252, 169, 211);
+    border-style: outset;
+    cursor: pointer;
+    color: black;
+    font-weight: bold;
+}
+
+#sub:hover {
+    font-style: italic;
+    color: hotpink;
+}
+
+.chat-text-container p {
+    font-size: 22px;
+}
+
+.chat-text-container input[type=text] {
+    color: hotpink;
+}
+
+#chatList li {
+    list-style-type: none;
+    padding: 5px;
+    color: white;
+    font-size: 16px;
+}
